@@ -2,8 +2,11 @@ package interfaz;
 
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import java.util.Scanner;
 import modelo.DulcesNDados;
+import java.text.SimpleDateFormat;
+import javax.swing.JComboBox;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerDateModel;
 
 public abstract class Interfaz extends JPanel {
 
@@ -58,5 +61,30 @@ public abstract class Interfaz extends JPanel {
             this,
             mensaje
         );
+    }
+    public Object seleccionarObjeto(String mensaje,Object[] opciones){
+	if(opciones==null || opciones.length==0){
+		mostrarMensaje("No hay opciones disponibles");
+		return null;
+    }
+	JComboBox<Object> combo=new JComboBox<Object>(opciones);
+	int opcion=JOptionPane.showConfirmDialog(this,combo,mensaje,JOptionPane.OK_CANCEL_OPTION);
+	if(opcion==JOptionPane.OK_OPTION){
+		return combo.getSelectedItem();
+    }
+	return null;
+    }
+
+public String leerFecha(String mensaje){
+	SpinnerDateModel modelo=new SpinnerDateModel();
+	JSpinner spinner=new JSpinner(modelo);
+	JSpinner.DateEditor editor=new JSpinner.DateEditor(spinner,"yyyy-MM-dd");
+	spinner.setEditor(editor);
+	int opcion=JOptionPane.showConfirmDialog(this,spinner,mensaje,JOptionPane.OK_CANCEL_OPTION);
+	if(opcion==JOptionPane.OK_OPTION){
+		SimpleDateFormat formato=new SimpleDateFormat("yyyy-MM-dd");
+		return formato.format(spinner.getValue());
+    }
+	return null;
     }
 }
